@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Exercícios</title>
+</head>
+<body>
+
+  <h1>💻 Sistema de Exercícios</h1>
+
+  <hr>
+
+  EXERCÍCIO 1
+  <h2>📘 Cartão de Aluno</h2>
+  <p><strong>Nome:</strong> João</p>
+  <p>Idade: 20</p>
+  <p><em>Curso: Informática</em></p>
+  <hr>
+
+   EXERCÍCIO 2
+  <h2>📊 Status do Aluno</h2>
+  <input type="text" id="nome2" placeholder="Nome">
+  <input type="number" id="nota" placeholder="Nota">
+  <button onclick="statusAluno()">Mostrar</button>
+  <div id="res2"></div>
+
+  <hr>
+
+   EXERCÍCIO 3
+  <h2>🛒 Produto</h2>
+  <input type="text" id="produto" placeholder="Produto">
+  <input type="number" id="preco" placeholder="Preço">
+  <button onclick="mostrarProduto()">Mostrar</button>
+  <div id="res3"></div>
+
+  <hr>
+
+   EXERCÍCIO 4
+  <h2>💬 Mensagem</h2>
+  <input type="text" id="nome4" placeholder="Nome">
+  <input type="text" id="cidade" placeholder="Cidade">
+  <button onclick="mensagem()">Mostrar</button>
+  <div id="res4"></div>
+
+  <hr>
+
+  EXERCÍCIO 5
+  <h2>👤 Perfil</h2>
+  <input type="text" id="nome5" placeholder="Nome">
+  <input type="number" id="idade" placeholder="Idade">
+  <button onclick="perfil()">Mostrar</button>
+  <div id="res5"></div>
+
+  <hr>
+
+  EXERCÍCIO 6
+  <h2>➕ Múltiplos Cartões</h2>
+  <input type="text" id="nome6" placeholder="Nome">
+  <button onclick="adicionarCartao()">Adicionar</button>
+  <div id="listaCartoes"></div>
+
+  <hr>
+
+  EXERCÍCIO 7
+  <h2>📋 Lista de Presença</h2>
+  <input type="text" id="nome7" placeholder="Nome">
+  <button onclick="adicionarLista()">Adicionar</button>
+  <ul id="lista"></ul>
+
+  <script>
+
+    function statusAluno() {
+      let nome = document.getElementById("nome2").value;
+      let nota = document.getElementById("nota").value;
+      let status = "";
+
+      if (nota >= 7) {
+        status = '<p style="color: green">Aprovado</p>';
+      } else {
+        status = '<p style="color: red">Reprovado</p>';
+      }
+
+      document.getElementById("res2").innerHTML = `
+        <p>Nome: ${nome}</p>
+        <p>Nota: ${nota}</p>
+        ${status}
+      `;
+    }
+
+    function mostrarProduto() {
+      let nome = document.getElementById("produto").value;
+      let preco = document.getElementById("preco").value;
+
+      document.getElementById("res3").innerHTML = `
+        <h3>${nome}</h3>
+        <p><strong>R$ ${preco},00</strong></p>
+      `;
+    }
+
+    function mensagem() {
+      let nome = document.getElementById("nome4").value;
+      let cidade = document.getElementById("cidade").value;
+
+      document.getElementById("res4").innerHTML = `
+        <h2>Bem-vindo!</h2>
+        <p>Olá ${nome}, você mora em ${cidade}</p>
+      `;
+    }
+
+    function perfil() {
+      let nome = document.getElementById("nome5").value;
+      let idade = document.getElementById("idade").value;
+
+      document.getElementById("res5").innerHTML = `
+        <h3>👤 Perfil</h3>
+        <p>Nome: ${nome}</p>
+        <p>Idade: ${idade}</p>
+      `;
+    }
+
+    function adicionarCartao() {
+      let nome = document.getElementById("nome6").value;
+
+      document.getElementById("listaCartoes").innerHTML += `
+        <p>${nome}</p>
+        <hr>
+      `;
+    }
+
+    function adicionarLista() {
+      let nome = document.getElementById("nome7").value;
+
+      document.getElementById("lista").innerHTML += `
+        <li>${nome}</li>
+      `;
+    }
+
+  </script>
+
+</body>
+</html>
